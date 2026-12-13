@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: michezo-ya-akili
+    runtime: static
+    buildCommand: echo "hakuna build inahitajika"
+    staticPublishPath: ./public
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
