@@ -90,10 +90,25 @@ body.home{background:#140b3d;background-image:radial-gradient(circle at 20% -10%
 #nav .mid{width:64px;height:64px;min-width:64px;justify-self:center;border-radius:50%;margin-top:-28px;background:radial-gradient(circle at 35% 30%,#c084fc,#6d28d9);border:4px solid #1a0e4d;box-shadow:0 0 0 3px #a855f7,0 6px 14px rgba(0,0,0,.45);justify-content:center}#nav .mid i{font-size:32px}
 #nav button:focus-visible,.play:focus-visible,.tz:focus-visible,.pill:focus-visible,.gear:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 #game .bar{background:linear-gradient(#2a1470,#1a0e4d)}
+.win .c{--card:#2d1b78;--bg:#1b0f4f;--ink:#fff;--mute:#cfc8ff;--line:#4b35a8;--btn:#ffc21a;--btnink:#3a2600;background:linear-gradient(#3a2290,#24146b);color:#fff;border:2px solid #7c5cff;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.win .c h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.win .btn{background:linear-gradient(#ffe066,#ffb300);color:#3a2600;border:0;border-bottom:4px solid #c27a00;border-radius:999px}
+.win .btn.alt{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.3);border-bottom-width:2px}
+.win .ic{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.25);border-radius:12px}
+.win .coin{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.win .item,.win .set,.win .lbr{border-top-color:rgba(255,255,255,.18)}
+.win .item .e{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 10%,#7c3aed,transparent 55%),linear-gradient(#1b0f4f,#120a38);transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .sp{text-align:center;color:#fff}#splash h1{margin:10px 0 0;font-size:34px;line-height:1.05;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+#splash .ld{width:160px;height:8px;border-radius:5px;background:rgba(255,255,255,.2);margin:18px auto 0;overflow:hidden}#splash .ld i{display:block;height:100%;width:0;background:#ffc21a;animation:ld 1s forwards}
+@keyframes ld{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#splash .ld i{animation:none;width:100%}}
 #lbb{display:none}
 </style>
 </head>
 <body>
+<div id="splash"><div class="sp"><svg viewBox="0 0 120 104" width="120" height="104" aria-hidden="true"><path d="M60 10C48 0 26 4 24 22 10 24 4 40 12 50 6 62 14 78 28 78c6 12 22 16 32 6 10 10 26 6 32-6 14 0 22-16 16-28 8-10 2-26-12-28C94 4 72 0 60 10z" fill="#ff8fb1" stroke="#d6417a" stroke-width="3" stroke-linejoin="round"/><path d="M60 10v74M36 30c8 2 12 8 10 16M84 30c-8 2-12 8-10 16M30 58c8-2 14 2 16 10M90 58c-8-2-14 2-16 10" fill="none" stroke="#e0658f" stroke-width="3" stroke-linecap="round"/><g fill="#fff" stroke="#2a1a4a" stroke-width="3.5"><circle cx="45" cy="52" r="11"/><circle cx="75" cy="52" r="11"/></g><path d="M56 52h8" stroke="#2a1a4a" stroke-width="3.5"/><circle cx="47" cy="53" r="4" fill="#2a1a4a"/><circle cx="73" cy="53" r="4" fill="#2a1a4a"/><path d="M50 70q10 9 20 0" fill="none" stroke="#2a1a4a" stroke-width="3.5" stroke-linecap="round"/></svg><h1>Michezo<br>ya Akili</h1><div class="ld"><i></i></div></div></div>
 <div id="menu">
 <div class="hd2"><div class="logo"><svg viewBox="0 0 120 104" width="64" height="55" aria-hidden="true"><path d="M60 10C48 0 26 4 24 22 10 24 4 40 12 50 6 62 14 78 28 78c6 12 22 16 32 6 10 10 26 6 32-6 14 0 22-16 16-28 8-10 2-26-12-28C94 4 72 0 60 10z" fill="#ff8fb1" stroke="#d6417a" stroke-width="3" stroke-linejoin="round"/><path d="M60 10v74M36 30c8 2 12 8 10 16M84 30c-8 2-12 8-10 16M30 58c8-2 14 2 16 10M90 58c-8-2-14 2-16 10" fill="none" stroke="#e0658f" stroke-width="3" stroke-linecap="round"/><g fill="#fff" stroke="#2a1a4a" stroke-width="3.5"><circle cx="45" cy="52" r="11"/><circle cx="75" cy="52" r="11"/></g><path d="M56 52h8" stroke="#2a1a4a" stroke-width="3.5"/><circle cx="47" cy="53" r="4" fill="#2a1a4a"/><circle cx="73" cy="53" r="4" fill="#2a1a4a"/><path d="M50 70q10 9 20 0" fill="none" stroke="#2a1a4a" stroke-width="3.5" stroke-linecap="round"/></svg></div><div class="ttl"><h1>Michezo<br>ya Akili</h1><div class="tag">Fikiria • Jibu • Shinda!</div></div><div class="hdr"><button class="pill" id="cn" aria-label="Duka">🪙 <span id="cv">0</span></button><button class="gear" id="set" aria-label="Mipangilio">⚙️</button></div></div>
 <div class="promo"><div class="mas"><svg viewBox="0 0 120 104" width="92" height="79" aria-hidden="true"><path d="M60 10C48 0 26 4 24 22 10 24 4 40 12 50 6 62 14 78 28 78c6 12 22 16 32 6 10 10 26 6 32-6 14 0 22-16 16-28 8-10 2-26-12-28C94 4 72 0 60 10z" fill="#ff8fb1" stroke="#d6417a" stroke-width="3" stroke-linejoin="round"/><path d="M60 10v74M36 30c8 2 12 8 10 16M84 30c-8 2-12 8-10 16M30 58c8-2 14 2 16 10M90 58c-8-2-14 2-16 10" fill="none" stroke="#e0658f" stroke-width="3" stroke-linecap="round"/><g fill="#fff" stroke="#2a1a4a" stroke-width="3.5"><circle cx="45" cy="52" r="11"/><circle cx="75" cy="52" r="11"/></g><path d="M56 52h8" stroke="#2a1a4a" stroke-width="3.5"/><circle cx="47" cy="53" r="4" fill="#2a1a4a"/><circle cx="73" cy="53" r="4" fill="#2a1a4a"/><path d="M50 70q10 9 20 0" fill="none" stroke="#2a1a4a" stroke-width="3.5" stroke-linecap="round"/></svg><span class="bulb">💡</span></div><div class="pt"><b>Jaribu Ujuzi Wako wa Akili!</b><div>Cheza michezo mbalimbali ya kufikiri na kuongeza akili.</div><button class="tz" id="tz">Tuanze ›</button></div></div>
@@ -113,13 +128,13 @@ var URL_=(location.protocol.indexOf('http')===0)?(location.origin+location.pathn
 var SKINS=[{id:'van',e:'🚐',n:'Daladala',p:0},{id:'boda',e:'🛵',n:'Bodaboda',p:40},{id:'bus',e:'🚌',n:'Basi',p:50},{id:'tuk',e:'🛺',n:'Bajaji',p:60},{id:'taxi',e:'🚕',n:'Teksi',p:80},{id:'trek',e:'🚜',n:'Trekta',p:100},{id:'pick',e:'🛻',n:'Gari la mizigo',p:120},{id:'race',e:'🏎️',n:'Gari la mbio',p:200}];
 var CITIES=[{id:'dar',n:'Dar es Salaam',s:'Kariakoo',p:0},{id:'arusha',n:'Arusha',s:'Mnara wa Saa',p:70},{id:'zanzibar',n:'Zanzibar',s:'Mji Mkongwe',p:90},{id:'mwanza',n:'Mwanza',s:'Miamba ya Bismarck',p:110},{id:'dodoma',n:'Dodoma',s:'Makao Makuu',p:130}];
 var INFO=[{g:'mapacha',n:'Mapacha',e:'🧩',c:'#7b4dff',d:'Pacha wawili, mmoja anageuka 90° kila hatua.'},{g:'ushanga',n:'Ushanga',e:'💡',c:'#2a62d6',d:'Badilisha shanga na ulinganishe mkufu.'},{g:'daladala',n:'Daladala',e:'🚗',c:'#e8a200',d:'Telezesha magari ubebe abiria wa rangi yako.'},{g:'ndoo',n:'Ndoo za Maji',e:'🪣',c:'#0e9aa7',d:'Mimina maji kati ya ndoo upate lita kamili.'},{g:'methali',n:'Methali Kamili',e:'📜',c:'#b5482a',d:'Panga maneno ujenge methali na usome maana yake.'}];
-var D={coins:0,hints:3,skins:['van'],skin:'van',cities:['dar'],city:'dar',theme:'auto',sound:true,vol:.6,vib:true,music:true,mvol:.5,relax:false,lang:'sw',lastG:'mapacha',big:false,calm:false,tutOn:true,regions:{},last:null,login:{last:0,count:0},nick:'',lbOn:false,
- streak:{last:0,count:0,best:0},daily:{day:0,stars:0},ach:{},stats:{wins:0,three:0,nohint:0,daily:0,earned:0},
+var D={coins:0,hints:3,skins:['van'],skin:'van',cities:['dar'],city:'dar',theme:'auto',sound:true,vol:.6,vib:true,music:true,mvol:.5,relax:false,lang:'sw',lastG:'mapacha',big:false,calm:false,tutOn:true,regions:{},last:null,weekly:{w:0,stars:0},login:{last:0,count:0},nick:'',lbOn:false,
+ streak:{last:0,count:0,best:0},daily:{day:0,stars:0},ach:{},stats:{wins:0,three:0,nohint:0,daily:0,earned:0,weekly:0},
  prog:{mapacha:{max:1,stars:{}},ushanga:{max:1,stars:{}},daladala:{max:1,stars:{}},ndoo:{max:1,stars:{}},methali:{max:1,stars:{}}}};
 var S=JSON.parse(JSON.stringify(D)),hintUsed=false;
 try{var r=JSON.parse(localStorage.getItem('hubmain')||'null');if(r&&r.prog)S=Object.assign(S,r)}catch(e){}
 fix();
-function fix(){['stats','streak','daily','login','regions'].forEach(function(k){S[k]=Object.assign({},D[k],S[k])});S.ach=S.ach||{};S.skins=S.skins||['van'];S.cities=S.cities||['dar'];S.prog=S.prog||{};['mapacha','ushanga','daladala','ndoo','methali'].forEach(function(g){S.prog[g]=Object.assign({max:1,stars:{}},S.prog[g])})}
+function fix(){['stats','streak','daily','login','regions','weekly'].forEach(function(k){S[k]=Object.assign({},D[k],S[k])});S.ach=S.ach||{};S.skins=S.skins||['van'];S.cities=S.cities||['dar'];S.prog=S.prog||{};['mapacha','ushanga','daladala','ndoo','methali'].forEach(function(g){S.prog[g]=Object.assign({max:1,stars:{}},S.prog[g])})}
 function save(){try{localStorage.setItem('hubmain',JSON.stringify(S))}catch(e){}}
 function skinE(){return SKINS.filter(function(k){return k.id===S.skin})[0].e}
 function theme(){if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',S.theme)}
@@ -152,6 +167,16 @@ document.addEventListener('pointerdown',function(){musicOn()},{once:true});
 document.addEventListener('visibilitychange',function(){if(document.hidden)musicOff();else musicOn()});
 function badge(){$('cv').textContent=S.coins;$('cv2').textContent=S.coins}
 function addCoins(n){S.coins+=n;if(n>0)S.stats.earned+=n;badge();['cn','cn2'].forEach(function(i){var c=$(i);c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')});save()}
+function confetti(){if(S.calm)return;try{var c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden';var cols=['#ffc21a','#ff5d73','#4ade80','#38bdf8','#c084fc'];
+ for(var i=0;i<46;i++){var p=document.createElement('i'),s=6+Math.random()*8;p.style.cssText='position:absolute;top:-20px;left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+(s*1.6)+'px;background:'+cols[i%5]+';border-radius:2px';c.appendChild(p);
+  if(p.animate)p.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:'translateY('+(innerHeight+40)+'px) translateX('+((Math.random()-.5)*160)+'px) rotate('+(360+Math.random()*540)+'deg)',opacity:1}],{duration:1600+Math.random()*1400,delay:Math.random()*300,easing:'cubic-bezier(.3,.6,.5,1)',fill:'forwards'})}
+ document.body.appendChild(c);setTimeout(function(){c.remove()},3400)}catch(e){}}
+function coinFly(n){if(S.calm)return;try{var g=$('game').style.display==='flex',tg=$(g?'cn2':'cn');if(!tg)return;var r=tg.getBoundingClientRect(),cx=innerWidth/2,cy=innerHeight/2,k=Math.min(10,Math.max(4,Math.round(n/5)));
+ for(var i=0;i<k;i++){var e=document.createElement('div');e.textContent='🪙';e.style.cssText='position:fixed;left:'+cx+'px;top:'+cy+'px;font-size:28px;z-index:60;pointer-events:none';document.body.appendChild(e);
+  var dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;if(e.animate)e.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:'translate('+(Math.random()*120-60)+'px,'+(Math.random()*80-40)+'px) scale(1.2)',opacity:1,offset:.25},{transform:'translate('+dx+'px,'+dy+'px) scale(.7)',opacity:.9}],{duration:900+i*70,delay:i*60,easing:'ease-in',fill:'forwards'});
+  (function(x){setTimeout(function(){x.remove()},1700+i*70)})(e)}}catch(e){}}
+function splashOut(){var s=$('splash');if(!s)return;setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},450)},S.calm?200:1000)}
+function weekInfo(){var d=dayN(),w=Math.floor((d+3)/7);return{w:w,g:INFO[w%5].g,level:18+(w*5)%12,left:7-((d+3)%7)}}
 function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1900)}
 var ACH=[
 {id:'first',n:'Hatua ya kwanza',d:'Maliza ngazi 1',r:20,v:function(){return[S.stats.wins,1]}},
@@ -163,6 +188,7 @@ var ACH=[
 {id:'all',n:'Michezo yote',d:'Maliza ngazi kwenye michezo yote 5',r:40,v:function(){return[INFO.filter(function(i){return S.prog[i.g].max>1}).length,5]}},
 {id:'d1',n:'Changamoto ya kwanza',d:'Maliza changamoto ya kila siku',r:30,v:function(){return[S.stats.daily,1]}},
 {id:'d7',n:'Changamoto 7',d:'Maliza changamoto 7',r:100,v:function(){return[S.stats.daily,7]}},
+{id:'wk1',n:'Mshindi wa wiki',d:'Maliza mashindano ya wiki',r:60,v:function(){return[S.stats.weekly,1]}},
 {id:'rich',n:'Tajiri',d:'Pata sarafu 500 kwa jumla',r:60,v:function(){return[S.stats.earned,500]}}];
 function checkAch(){ACH.forEach(function(a){if(S.ach[a.id])return;var v=a.v();if(v[0]>=v[1]){S.ach[a.id]=1;addCoins(a.r);toast('🏆 '+a.n+'  +'+a.r+' 🪙')}});save()}
 function makeTr(getLang){
@@ -216,7 +242,7 @@ function makeTr(getLang){
  ['Nyumbani','Home'],['Matokeo','Results'],['Takwimu zako 📊','Your stats 📊'],['Takwimu','Stats'],['Jamii 👥','Community 👥'],['Jamii','Community'],['Shindana na marafu zako na washirikishe alama zako.','Compete with your friends and share your scores.'],
  ['Nyota zote','Total stars'],['Ngazi zilizokamilika','Levels completed'],['Ngazi za nyota 3','3-star levels'],['Siku mfululizo bora','Best day streak'],['Sarafu ulizopata kwa jumla','Total coins earned'],['Changamoto za kila siku','Daily challenges'],['Maendeleo ya michezo','Game progress'],['🗺️ Ramani ya Safari','🗺️ Journey Map'],
  ['Changamoto ya Leo','Today\'s Challenge'],['🏆 Zawadi 🪙 50 hadi 110+','🏆 Reward 🪙 50–110+'],[/⭐ Ngazi (\d+) · (\d+) nyota/g,'⭐ Level $1 · $2 stars'],['▶ Cheza','▶ Play'],['Michezo','Brain'],['ya Akili','Games'],
- ['Kawaida','Default'],
+ ['Kawaida','Default'],['Mashindano ya Wiki','Weekly Tournament'],['Mashindano ya wiki yamekamilika! 🏆','Weekly tournament complete! 🏆'],['Mashindano mapya yanaanza Jumatatu.','New tournament starts on Monday.'],['Mshindi wa wiki','Weekly winner'],['Maliza mashindano ya wiki','Finish the weekly tournament'],[/🪙 200 hadi 300 · Siku (\d+) zimebaki/g,'🪙 200–300 · $1 day(s) left'],
  ['Mafanikio','Achievements']];
  var C=null;
  function comp(){C=P.map(function(p){return[p[0],p[1],typeof p[0]==='string'?p[0].length:p[0].source.length]}).sort(function(a,b){return b[2]-a[2]})}
@@ -274,12 +300,14 @@ function render(){
  $('evb').textContent=e0?e0.n+' · Zawadi za sarafu ×1.5 leo!':'';
  $('stk').textContent=n?'🔥 Siku '+n+' mfululizo':'🔥 Cheza leo uanze mfululizo wa siku';
  var h='<div class="card" style="--c1:#7c3aed;--c2:#a855f7"><div class="ic">🧠</div><div class="tx"><b>Changamoto ya Leo</b><div class="ds">'+gi.n+' · Ngazi '+dd.level+'</div><div class="lv">🏆 Zawadi 🪙 50 hadi 110+</div></div><button class="play" id="dgo"'+(done?' disabled':'')+'>'+(done?'Imekamilika ✓':'▶ Cheza')+'</button></div>';
+ var wk=weekInfo(),wdone=S.weekly.w===wk.w,wg=INFO.filter(function(i){return i.g===wk.g})[0];
+ h+='<div class="card" style="--c1:#d97706;--c2:#f43f5e"><div class="ic">🏆</div><div class="tx"><b>Mashindano ya Wiki</b><div class="ds">'+wg.n+' · Ngazi '+wk.level+'</div><div class="lv">🪙 200 hadi 300 · Siku '+wk.left+' zimebaki</div></div><button class="play" id="wgo"'+(wdone?' disabled':'')+'>'+(wdone?'Imekamilika ✓':'▶ Cheza')+'</button></div>';
  INFO.forEach(function(i){var p=S.prog[i.g],st=0;for(var k in p.stars)st+=p.stars[k];
   h+='<div class="card" style="--c1:'+GC[i.g][0]+';--c2:'+GC[i.g][1]+'"><div class="ic">'+i.e+'</div><div class="tx"><b>'+i.n+'</b><div class="ds">'+i.d+'</div><div class="lv">⭐ Ngazi '+p.max+' · '+st+' nyota</div></div><button class="play" data-g="'+i.g+'">▶ Cheza</button></div>'});
  $('list').innerHTML=h;
- $('dgo').onclick=function(){open(dd.g,dd.level)};
+ $('dgo').onclick=function(){open(dd.g,dd.level)};$('wgo').onclick=function(){open(wk.g,wk.level,true,true)};
  document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){open(b.dataset.g,0)}})}
-function open(g,lv,chal){sClick();CH=chal?{g:g,level:lv}:null;if(!lv){S.lastG=g;save()}document.body.classList.remove('home');var f=document.createElement('iframe');f.id='fr';f.title=g;f.srcdoc=build(g,lv);$('fw').innerHTML='';$('fw').appendChild(f);$('menu').style.display='none';$('game').style.display='flex'}
+function open(g,lv,chal,wkf){sClick();CH=chal?{g:g,level:lv,wk:!!wkf}:null;if(!lv){S.lastG=g;save()}document.body.classList.remove('home');var f=document.createElement('iframe');f.id='fr';f.title=g;f.srcdoc=build(g,lv);$('fw').innerHTML='';$('fw').appendChild(f);$('menu').style.display='none';$('game').style.display='flex'}
 function back(){document.body.classList.add('home');$('fw').innerHTML='';$('game').style.display='none';$('menu').style.display='block';render()}
 $('bk').onclick=function(){sClick();back()};
 var EVENTS=[{n:'Msimu wa Sikukuu 🎄',a:1218,b:103},{n:'Wiki ya Uhuru 🇹🇿',a:1205,b:1209},{n:'Wiki ya Muungano 🇹🇿',a:422,b:428},{n:'Wiki ya Sabasaba 🛍️',a:704,b:708},{n:'Nane Nane 🌾',a:805,b:809}];
@@ -291,14 +319,16 @@ function share(extra){var t=(extra?extra+' ':'')+'Nina ★ '+totals()+' na 🪙 
  if(navigator.share){navigator.share({text:t}).catch(function(){})}else{var a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}
 
 function onWin(d){var p=S.prog[d.g],s=d.s;touchStreak();S.stats.wins++;if(s===3&&!d.relax)S.stats.three++;if(!hintUsed)S.stats.nohint++;hintUsed=false;
- if(d.daily){var dd=daily();if(S.daily.day!==dd.day&&d.g===dd.g&&d.level===dd.level){S.daily={day:dd.day,stars:s};S.stats.daily++;var rw=50+20*s+5*Math.min(S.streak.count,7);rw=ev(rw);addCoins(rw);checkAch();save();lbSubmit(s);
-   setTimeout(function(){back();dailyModal(rw,s)},1600)}else if(CH&&d.g===CH.g&&d.level===CH.level){var cc=CH;CH=null;setTimeout(function(){back();chalDone(cc,d.m,s)},1600)}}
- else{var old=p.stars[d.level],rw2=d.relax?5:(old===undefined?10+10*s:(s>old?10*(s-old):3));if(!d.relax&&(old===undefined||s>old))p.stars[d.level]=s;if(d.level>=p.max)p.max=d.level+1;if(!d.relax)rw2=ev(rw2);S.last={g:d.g,level:d.level,m:d.m,s:s};addCoins(rw2);toast('+'+rw2+' 🪙');checkAch();save();lbTot()}}
+ if(d.daily){var dd=daily();if(S.daily.day!==dd.day&&d.g===dd.g&&d.level===dd.level){S.daily={day:dd.day,stars:s};S.stats.daily++;var rw=50+20*s+5*Math.min(S.streak.count,7);rw=ev(rw);addCoins(rw);confetti();coinFly(rw);checkAch();save();lbSubmit(s);
+   setTimeout(function(){back();dailyModal(rw,s)},1600)}else if(CH&&d.g===CH.g&&d.level===CH.level){var cc=CH;CH=null;if(cc.wk){var wi=weekInfo();if(S.weekly.w!==wi.w){S.weekly={w:wi.w,stars:s};S.stats.weekly++;var rwk=ev(150+50*s);addCoins(rwk);confetti();coinFly(rwk);checkAch();save();setTimeout(function(){back();weeklyModal(rwk,s)},1600)}}else setTimeout(function(){back();chalDone(cc,d.m,s)},1600)}}
+ else{var old=p.stars[d.level],rw2=d.relax?5:(old===undefined?10+10*s:(s>old?10*(s-old):3));if(!d.relax&&(old===undefined||s>old))p.stars[d.level]=s;if(d.level>=p.max)p.max=d.level+1;if(!d.relax)rw2=ev(rw2);S.last={g:d.g,level:d.level,m:d.m,s:s};addCoins(rw2);coinFly(rw2);if(s===3&&!d.relax)confetti();toast('+'+rw2+' 🪙');checkAch();save();lbTot()}}
 addEventListener('message',function(e){var f=$('fr');if(!f||e.source!==f.contentWindow)return;var d=e.data||{};
  if(d.t==='coin'&&d.n>0)addCoins(d.n);else if(d.t==='hint'){S.hints=Math.max(0,S.hints-1);hintUsed=true;save()}else if(d.t==='win'&&S.prog[d.g])onWin(d)});
 function modal(){var w=document.createElement('div');w.className='win';w.innerHTML='<div class="c" role="dialog"></div>';w.onclick=function(e){if(e.target===w){w.remove();push()}};document.body.appendChild(w);return{el:w,box:w.firstChild,close:function(){w.remove();push()}}}
 function dailyModal(rw,s){var w=modal();w.box.innerHTML='<h2>Changamoto imekamilika! 🎉</h2><div class="big">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</div><div class="big">+'+rw+' 🪙</div><p style="text-align:center;font-size:18px">🔥 Siku '+S.streak.count+' mfululizo. Rudi kesho kwa changamoto mpya.</p><div class="row"><button class="btn alt" id="d1">Funga</button><button class="btn" id="d2">📤 Tuma WhatsApp</button></div>';
  w.box.querySelector('#d1').onclick=w.close;w.box.querySelector('#d2').onclick=function(){share('Nimemaliza changamoto ya leo kwa nyota '+s+'!')};sBuy()}
+function weeklyModal(rw,s){var w=modal();w.box.innerHTML='<h2>Mashindano ya wiki yamekamilika! 🏆</h2><div class="big">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</div><div class="big">+'+rw+' 🪙</div><p style="text-align:center;font-size:18px">Mashindano mapya yanaanza Jumatatu.</p><div class="row"><button class="btn alt" id="d1">Funga</button><button class="btn" id="d2">📤 Tuma WhatsApp</button></div>';
+ w.box.querySelector('#d1').onclick=w.close;w.box.querySelector('#d2').onclick=function(){share('Nimemaliza mashindano ya wiki kwa nyota '+s+'!')};sBuy()}
 function buy(c,fn,rd){if(S.coins<c){sDeny();return}S.coins-=c;badge();fn();save();sBuy();rd()}
 function achModal(){sClick();var w=modal(),h='<button class="ic x" id="xx" aria-label="Funga">✕</button><h2>Mafanikio 🏆</h2>';
  ACH.forEach(function(a){var v=a.v(),ok=!!S.ach[a.id];h+='<div class="item'+(ok?' ok':'')+'"><div class="e">'+(ok?'✅':'🔒')+'</div><div class="t"><b>'+a.n+'</b><br><small>'+a.d+' · '+Math.min(v[0],v[1])+'/'+v[1]+'</small></div><b>+'+a.r+' 🪙</b></div>'});
@@ -410,7 +440,7 @@ $('tz').onclick=function(){open(S.lastG||'mapacha',0)};
 $('nv1').onclick=function(){sClick();$('menu').scrollTo({top:0,behavior:'smooth'})};$('nv2').onclick=achModal;$('nv3').onclick=statsModal;$('nv4').onclick=communityModal;
 $('nvm').onclick=function(){var dd=daily();if(S.daily.day!==dd.day)open(dd.g,dd.level);else open(S.lastG||'mapacha',0)};
 document.body.classList.add('home');
-theme();a11y();badge();render();checkAch();TRH.start();loginBonus()
+theme();a11y();badge();render();checkAch();TRH.start();setTimeout(loginBonus,1500);splashOut()
 })();
 </script>
 <script>(function(){var d=null,sa=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
