@@ -40,12 +40,9 @@ Baada ya dakika chache utapata kiungo kama `https://michezo-ya-akili.onrender.co
 - Fungua mara moja ukiwa na mtandao; baadaye unacheza bila mtandao.
 
 ## Kusasisha
-Badilisha faili, kisha kwenye `public/sw.js` badilisha `const V='akili-v2'` kuwa `akili-v3` (na kuendelea) ili simu zichukue toleo jipya. Kisha `git push`; Render itatoa upya yenyewe.
+Badilisha faili, kisha kwenye `public/sw.js` badilisha `const V='akili-v1'` kuwa `akili-v2` (na kuendelea) ili simu zichukue toleo jipya. Kisha `git push`; Render itatoa upya yenyewe.
 
 ## Mambo ya kujua
 - Jedwali la washindi (🏅) limefichwa kwenye toleo hili (linahitaji seva).
 - Kutuma alama kwa WhatsApp kunahitaji mtandao.
 - Maendeleo yanahifadhiwa kwenye simu husika. Tumia "Hifadhi nakala" kwenye Mipangilio kuyahamisha.
-
-## Njia ya haraka ya kutuma GitHub
-Kwenye kompyuta yenye Git: bonyeza mara mbili `tuma-github.bat` (Windows) au endesha `sh tuma-github.sh` (Mac/Linux). Andika jina lako la GitHub na jina la hazina uliyotengeneza. Ukiombwa kuingia, ingia kwa akaunti yako ya GitHub.
