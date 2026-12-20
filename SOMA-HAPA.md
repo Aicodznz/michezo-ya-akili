@@ -40,9 +40,21 @@ Baada ya dakika chache utapata kiungo kama `https://michezo-ya-akili.onrender.co
 - Fungua mara moja ukiwa na mtandao; baadaye unacheza bila mtandao.
 
 ## Kusasisha
-Badilisha faili, kisha kwenye `public/sw.js` badilisha `const V='akili-v1'` kuwa `akili-v2` (na kuendelea) ili simu zichukue toleo jipya. Kisha `git push`; Render itatoa upya yenyewe.
+Badilisha faili, kisha kwenye `public/sw.js` badilisha `const V='akili-v2'` kuwa `akili-v3` (na kuendelea) ili simu zichukue toleo jipya. Kisha `git push`; Render itatoa upya yenyewe.
 
 ## Mambo ya kujua
 - Jedwali la washindi (🏅) limefichwa kwenye toleo hili (linahitaji seva).
 - Kutuma alama kwa WhatsApp kunahitaji mtandao.
 - Maendeleo yanahifadhiwa kwenye simu husika. Tumia "Hifadhi nakala" kwenye Mipangilio kuyahamisha.
+
+## Njia ya haraka ya kutuma GitHub
+Kwenye kompyuta yenye Git: bonyeza mara mbili `tuma-github.bat` (Windows) au endesha `sh tuma-github.sh` (Mac/Linux). Andika jina lako la GitHub na jina la hazina uliyotengeneza. Ukiombwa kuingia, ingia kwa akaunti yako ya GitHub.
+
+## Kucheza kwenye Smart TV 📺
+1. Fungua kivinjari cha TV (Samsung Internet, LG Web Browser, Chrome ya Android TV au Google TV) na uandike kiungo cha tovuti yako (mfano https://michezo-ya-akili.onrender.com).
+2. Hali ya TV huwashwa yenyewe kwenye TV nyingi. Isipowaka, ongeza `?tv=1` mwishoni mwa kiungo, au kwenye ⚙️ Mipangilio chagua "Hali ya TV: Washa".
+3. Rimoti: mishale (◀ ▲ ▶ ▼) kusogeza, **OK** kuchagua, **Rudi (Back)** kufunga dirisha au kufungua menyu ya kusimamisha ndani ya mchezo.
+   - Mapacha, Daladala na Daladala Mbio: mishale inacheza moja kwa moja. Kwenye Daladala bonyeza OK kubadilisha gari. Kwenye Mbio mshale wa juu ni Ngao, OK ni Anza.
+   - Michezo mingine: mishale husogeza mwanga wa uchaguzi, OK huchagua.
+4. Kwa TV za zamani (kabla ya 2020) baadhi ya mpangilio unaweza kuwa tofauti kidogo. Tuambie modeli ya TV yako tukiirekebishe.
+5. Kuweka kama app kamili ya Samsung (Tizen) au LG (webOS) kunahitaji SDK zao; toleo hili linafunguka kupitia kivinjari cha TV.
