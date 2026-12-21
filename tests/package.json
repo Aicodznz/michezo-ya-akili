@@ -1,0 +1,8 @@
+{
+  "name": "michezo-ya-akili-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vipimo vya ubora vya Michezo ya Akili",
+  "scripts": {"test": "node run.js"},
+  "devDependencies": {"jsdom": "^24.0.0"}
+}

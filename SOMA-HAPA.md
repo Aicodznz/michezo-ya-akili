@@ -58,3 +58,17 @@ Kwenye kompyuta yenye Git: bonyeza mara mbili `tuma-github.bat` (Windows) au end
    - Michezo mingine: mishale husogeza mwanga wa uchaguzi, OK huchagua.
 4. Kwa TV za zamani (kabla ya 2020) baadhi ya mpangilio unaweza kuwa tofauti kidogo. Tuambie modeli ya TV yako tukiirekebishe.
 5. Kuweka kama app kamili ya Samsung (Tizen) au LG (webOS) kunahitaji SDK zao; toleo hili linafunguka kupitia kivinjari cha TV.
+
+## Viungo vya kushiriki na picha ya WhatsApp 🔗
+1. Baada ya kupata kiungo chako cha Render (mfano `https://michezo-ya-akili.onrender.com`), fungua `public/index.html` na utafute **`YOUR-SITE.onrender.com`** (inaonekana mara 3, kwenye `og:image`, `og:url` na `canonical`). Ibadilishe kuwa jina la tovuti yako, kisha `git push`.
+2. Ukituma kiungo kwenye WhatsApp, kitaonyesha picha `og-image.png`, jina na maelezo mazuri.
+3. **Viungo vya moja kwa moja:** `…/?g=mbio` inafungua Daladala Mbio, na `…/?g=bao&l=5` inafungua Bao Rahisi ngazi ya 5 kama changamoto. Majina ya michezo: mapacha, ushanga, daladala, ndoo, methali, neno, mbio, mandazi, pete, bao.
+
+## Vipimo vya ubora 🧪
+Kabla ya kila toleo jipya, kwenye kompyuta yenye Node.js (toleo 18 au zaidi):
+```
+cd tests
+npm install
+npm test
+```
+Vipimo vinacheza michezo yote kwa kufuata msaada, vinajaribu wachezaji watatu kwenye Daladala Mbio (mzuri, dhaifu, asiyecheza), mhariri wa ngazi, menyu, na kukagua msimbo unaendana na TV za zamani. Vyote vikipita, utaona `zimepita`.
