@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>Teleza Zanzibar: Mchezo wa Kuteleza wa 3D</title>
+<meta name="claude:search" content="Teleza Zanzibar: mchezo wa 3D wa kuteleza (drift) kwa kidole kimoja kwenye barabara inayopinda ya mji wa Zanzibar. Shikilia kushoto au kulia, kusanya sarafu, kaa karibu na ukuta kupata pointi, na epuka kugonga. Mtindo wa low-poly.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<style>
+:root{--ink:#fff;--pill:rgba(20,10,40,.55);--acc:#ffd23f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffd9a8;touch-action:none;-webkit-user-select:none;user-select:none;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--ink)}
+#c{position:fixed;top:0;left:0;width:100%;height:100%;display:block}
+.pill{position:fixed;background:var(--pill);border-radius:999px;padding:4px 14px;font-weight:800;font-size:16px;pointer-events:none}
+#sc{top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:none;font-size:clamp(34px,10vw,56px);font-style:italic;-webkit-text-stroke:2px #2a1a40;text-shadow:0 4px 0 #2a1a40;padding:0}
+#ds{top:calc(10px + env(safe-area-inset-top,0px));right:10px}
+#cn{top:calc(48px + env(safe-area-inset-top,0px));right:10px;color:var(--acc)}
+#lv{top:calc(10px + env(safe-area-inset-top,0px));left:10px}
+#pops{position:fixed;top:30%;left:0;right:0;text-align:center;pointer-events:none}
+.pop{font-size:clamp(24px,7vw,40px);font-weight:900;font-style:italic;color:#fff;-webkit-text-stroke:2px #2a1a40;text-shadow:0 3px 0 #2a1a40;animation:up 1s forwards}
+@keyframes up{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(40,15,50,.62);text-align:center;padding:20px;z-index:5}
+.ov h1{margin:0;font-size:clamp(34px,10vw,64px);font-style:italic;-webkit-text-stroke:2px #2a1a40;text-shadow:0 5px 0 #2a1a40;line-height:1}
+.ov p{margin:0;max-width:420px;line-height:1.35;font-size:17px;font-weight:600}
+.b{font:inherit;font-weight:900;font-size:22px;color:#3a2600;background:linear-gradient(#ffe066,#ffb300);border:0;border-bottom:5px solid #c27a00;border-radius:999px;padding:10px 34px;min-height:50px;cursor:pointer}
+.b:focus{outline:4px solid #fff}
+.hide{display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="sc" class="pill">0</div><div id="ds" class="pill">0 M</div><div id="cn" class="pill">🪙 0</div><div id="lv" class="pill">❤️❤️❤️</div><div id="pops"></div>
+<div id="menu" class="ov"><h1>TELEZA<br>ZANZIBAR</h1><p>Shikilia upande wa <b>kushoto</b> au <b>kulia</b> wa skrini kugeuza na kuteleza. Kaa karibu na ukuta kupata pointi, kusanya 🪙, na usigonge!</p><p id="bs"></p><button class="b" id="go">ANZA</button></div>
+<div id="end" class="ov hide"><h1 id="et">UMEGONGA!</h1><p id="ed"></p><button class="b" id="ag">CHEZA TENA</button></div>
+<script src="three.min.js"></script>
+<script>
+(function(){
+var T=window.THREE,$=function(i){return document.getElementById(i)},R=Math.random,PI=Math.PI,HW=8,STEP=3,CH=30;
+var scene=new T.Scene(),cam=new T.PerspectiveCamera(62,1,.5,330),ren;
+try{ren=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){$('menu').querySelector('p').textContent='Kifaa chako hakiungi 3D.';return}
+scene.background=new T.Color(0xffd9a8);scene.fog=new T.Fog(0xffd9a8,70,280);
+scene.add(new T.HemisphereLight(0xfff1d6,0x8a6a4a,.92));var sun=new T.DirectionalLight(0xffe2b8,.7);sun.position.set(30,60,20);scene.add(sun);
+function rs(){var w=innerWidth,h=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+var MC={};function mat(c){return MC[c]||(MC[c]=new T.MeshLambertMaterial({color:c}))}
+var RM=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+var BOX=new T.BoxGeometry(1,1,1),CYL=new T.CylinderGeometry(.9,.9,.2,10),TRK=new T.CylinderGeometry(.25,.35,5,5),ICO=new T.IcosahedronGeometry(1,0);
+var PAL=[0xf29e4c,0xe8618c,0x5bc0eb,0xf4d35e,0xe76f51,0xf2cc8f,0x9bc53d],AWN=[0x1e88e5,0xffffff,0xe53935,0x43a047];
+var P,chunks,coins,smk,car,st='menu',hold={l:0,r:0},keys={},best=0,lives,drift,coinsN,inv,shake,pi,genI,nm,pathS,smkT,camPsi,last=0,sec;
+try{best=+localStorage.getItem('zbest')||0}catch(e){}
+var AC=null;function beep(f,d){if(!AC)return;try{var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function wrap(a){while(a>PI)a-=2*PI;while(a<-PI)a+=2*PI;return a}
+function gen(n){for(var i=0;i<n;i++){var s=pathS;if(s.ks<=0){var m=.02+Math.min(P.length/1500,1)*.02;s.tk=R()<.25?0:(R()*2-1)*m;s.ks=8+R()*22}s.k+=(s.tk-s.k)*.12;s.a+=s.k*STEP;s.x+=Math.sin(s.a)*STEP;s.z-=Math.cos(s.a)*STEP;P.push({x:s.x,z:s.z,a:s.a});s.ks--}}
+function strip(i0,i1,oa,ob,y0,y1,cf,g){var pos=[],col=[],idx=[],vert=y0!==y1;for(var i=i0;i<=i1;i++){var p=P[i],c=Math.cos(p.a),s=Math.sin(p.a),cc=cf(i);
+  if(vert){pos.push(p.x+c*oa,y0,p.z+s*oa,p.x+c*oa,y1,p.z+s*oa)}else pos.push(p.x+c*oa,y0,p.z+s*oa,p.x+c*ob,y0,p.z+s*ob);
+  col.push(cc[0],cc[1],cc[2],cc[0],cc[1],cc[2]);if(i>i0){var a=(i-1-i0)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+ var ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(pos,3));ge.setAttribute('color',new T.Float32BufferAttribute(col,3));ge.setIndex(idx);ge.computeVertexNormals();g.add(new T.Mesh(ge,RM))}
+function build(i0,i1){var g=new T.Group(),rd=function(){return[.29,.29,.35]},cb=function(i){return(i>>1)&1?[.9,.2,.18]:[1,1,1]};
+ strip(i0,i1,-HW,HW,.02,.02,rd,g);strip(i0,i1,-HW-1.4,-HW,.04,.04,cb,g);strip(i0,i1,HW,HW+1.4,.04,.04,cb,g);strip(i0,i1,-HW-.1,-HW-.1,0,1,cb,g);strip(i0,i1,HW+.1,HW+.1,0,1,cb,g);
+ for(var i=i0;i<=i1;i+=3)for(var sd=-1;sd<=1;sd+=2){var p=P[i],c=Math.cos(p.a),s=Math.sin(p.a);
+  if(R()<.78){var dn=5+R()*4,h=6+R()*10,len=5+R()*3,off=(HW+3+dn/2+R()*2)*sd,b=new T.Mesh(BOX,mat(PAL[(R()*PAL.length)|0]));b.scale.set(dn,h,len);b.position.set(p.x+c*off,h/2,p.z+s*off);b.rotation.y=-p.a;g.add(b);
+   var aw=new T.Mesh(BOX,mat(AWN[(R()*AWN.length)|0]));aw.scale.set(1.5,.25,len*.9);var ao=off-sd*(dn/2+.7);aw.position.set(p.x+c*ao,3.2,p.z+s*ao);aw.rotation.y=-p.a;g.add(aw)}
+  else if(R()<.7){var po=(HW+2.8)*sd,tr=new T.Mesh(TRK,mat(0x8d6e4a));tr.position.set(p.x+c*po,2.5,p.z+s*po);g.add(tr);
+   for(var l=0;l<5;l++){var lf=new T.Mesh(BOX,mat(0x2e9e4b));lf.scale.set(.5,.15,3);var an=l*1.2566;lf.position.set(p.x+c*po+Math.sin(an)*1.2,5.2,p.z+s*po+Math.cos(an)*1.2);lf.rotation.y=an;lf.rotation.x=.25;g.add(lf)}}}
+ for(var j=i0;j<i1-6;j+=22+((R()*20)|0)){var lat=(R()-.5)*8;for(var m=0;m<5;m++){var q=P[j+m],cm=new T.Mesh(CYL,mat(0xffc400));cm.rotation.x=PI/2;cm.position.set(q.x+Math.cos(q.a)*lat,1.4,q.z+Math.sin(q.a)*lat);scene.add(cm);coins.push({m:cm,i:j+m})}}
+ scene.add(g);chunks.push({i0:i0,i1:i1,g:g})}
+function carMesh(){var g=new T.Group(),b=new T.Mesh(BOX,mat(0xd9382b));b.scale.set(2,.9,4.2);b.position.y=.9;g.add(b);var c=new T.Mesh(BOX,mat(0xf0f0f0));c.scale.set(1.7,.8,2.1);c.position.set(0,1.7,-.2);g.add(c);
+ var sg=new T.Mesh(BOX,mat(0xffffff));sg.scale.set(.9,.3,.5);sg.position.set(0,2.3,-.2);g.add(sg);var wg=new T.CylinderGeometry(.45,.45,.4,8);
+ [[-1.1,1.4],[1.1,1.4],[-1.1,-1.4],[1.1,-1.4]].forEach(function(w){var m=new T.Mesh(wg,mat(0x222222));m.rotation.z=PI/2;m.position.set(w[0],.45,w[1]);g.add(m)});return g}
+var sand=new T.Mesh(new T.PlaneGeometry(900,900),mat(0xe8c79a));sand.rotation.x=-PI/2;sand.position.y=-.05;scene.add(sand);
+var carM=carMesh();scene.add(carM);
+var shadow=new T.Mesh(new T.PlaneGeometry(2.6,4.8),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.25}));shadow.rotation.x=-PI/2;scene.add(shadow);
+function clearAll(){chunks.forEach(function(c){scene.remove(c.g)});coins.forEach(function(c){scene.remove(c.m)});smk.forEach(function(s){scene.remove(s.m)})}
+function pop(t){var d=document.createElement('div');d.className='pop';d.textContent=t;$('pops').appendChild(d);setTimeout(function(){d.remove()},1000)}
+function reset(){if(chunks)clearAll();P=[];chunks=[];coins=[];smk=[];pathS={a:0,x:0,z:0,k:0,tk:0,ks:12};P.push({x:0,z:0,a:0});gen(CH+8);
+ car={x:P[8].x,z:P[8].z,psi:P[8].a,vx:0,vz:0,sp:24};car.vx=Math.sin(car.psi)*car.sp;car.vz=-Math.cos(car.psi)*car.sp;camPsi=car.psi;
+ pi=8;genI=0;lives=3;drift=0;coinsN=0;inv=0;shake=0;nm=0;smkT=0;sec=0;while(genI<pi+110){gen(CH+2);build(genI,genI+CH);genI+=CH}}
+function start(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}reset();st='run';$('menu').className='ov hide';$('end').className='ov hide'}
+function over(){st='over';var sc=score();var nb=sc>best;if(nb){best=sc;try{localStorage.setItem('zbest',best)}catch(e){}}$('et').textContent=nb?'REKODI MPYA!':'UMEGONGA!';$('ed').textContent='Pointi '+sc+' · Mita '+Math.floor(pi*STEP)+' · Sarafu '+coinsN+(nb?'':' · Bora '+best);$('end').className='ov';$('ag').focus()}
+function score(){return Math.floor(pi*STEP)+Math.floor(drift)+coinsN*20}
+function step(dt){if(st!=='run')return;sec+=dt;var u=(hold.l||keys.KeyA||keys.ArrowLeft?-1:0)+(hold.r||keys.KeyD||keys.ArrowRight?1:0);
+ var target=Math.min(30+pi*STEP*.012,56);car.sp+=(target-car.sp)*dt*.7;car.psi+=u*1.9*(.55+car.sp/70)*dt;
+ var fx=Math.sin(car.psi),fz=-Math.cos(car.psi),gr=u?1.8:4.2,k=1-Math.exp(-gr*dt);car.vx+=(fx*car.sp-car.vx)*k;car.vz+=(fz*car.sp-car.vz)*k;car.x+=car.vx*dt;car.z+=car.vz*dt;
+ for(var q=0;q<30&&pi+1<P.length;q++){var a=P[pi],b=P[pi+1];if((car.x-b.x)*(b.x-a.x)+(car.z-b.z)*(b.z-a.z)>0)pi++;else break}
+ var p=P[pi],nx=Math.cos(p.a),nz=Math.sin(p.a),lat=(car.x-p.x)*nx+(car.z-p.z)*nz,ed=Math.abs(lat),sd=lat<0?-1:1;
+ var va=Math.atan2(car.vx,-car.vz),sl=Math.abs(wrap(car.psi-va));
+ if(sl>.28&&car.sp>14){drift+=sl*car.sp*dt*1.4;smkT-=dt;if(smkT<=0){smkT=.06;var m=new T.Mesh(ICO,mat(0xffffff));m.position.set(car.x-fx*2,.8,car.z-fz*2);m.scale.setScalar(.6);scene.add(m);smk.push({m:m,l:.7})}}
+ nm-=dt;if(ed>HW-2.4&&sl>.2&&nm<=0&&ed<HW-.8){drift+=100;pop(R()<.5?'KARIBU SANA! +100':'SAFI! +100');nm=1.6;beep(900,.08)}
+ if(ed>HW-.8){var vn=car.vx*nx+car.vz*nz;car.x-=nx*sd*(ed-(HW-1));car.z-=nz*sd*(ed-(HW-1));if(vn*sd>0){car.vx-=vn*nx*1.6;car.vz-=vn*nz*1.6}car.sp*=.82;
+  if(inv<=0){lives--;inv=1.3;shake=.45;beep(110,.25);pop('AWW!');if(lives<=0){over();return}}}
+ inv-=dt;shake-=dt;
+ for(var i=coins.length-1;i>=0;i--){var c=coins[i];c.m.rotation.z+=dt*4;if(Math.hypot(c.m.position.x-car.x,c.m.position.z-car.z)<2.4){scene.remove(c.m);coins.splice(i,1);coinsN++;beep(1100,.05)}else if(c.i<pi-30){scene.remove(c.m);coins.splice(i,1)}}
+ for(i=smk.length-1;i>=0;i--){var s=smk[i];s.l-=dt;s.m.scale.setScalar(.6+(.7-s.l)*2.2);s.m.position.y+=dt*.8;if(s.l<=0){scene.remove(s.m);smk.splice(i,1)}}
+ while(genI<pi+110){gen(CH+2);build(genI,genI+CH);genI+=CH}
+ while(chunks.length&&chunks[0].i1<pi-50){scene.remove(chunks[0].g);chunks.shift()}}
+function render(dt){var fx=Math.sin(car.psi),fz=-Math.cos(car.psi);carM.position.set(car.x,0,car.z);carM.rotation.y=-car.psi;carM.visible=!(inv>0&&Math.floor(inv*12)%2);
+ var va=Math.atan2(car.vx,-car.vz);carM.rotation.z=wrap(car.psi-va)*-.18;shadow.position.set(car.x,.03,car.z);shadow.rotation.z=car.psi;sand.position.x=car.x;sand.position.z=car.z;
+ camPsi+=wrap((car.psi*.6+va*.4)-camPsi)*(1-Math.exp(-4*dt));var cx=car.x-Math.sin(camPsi)*13,cz=car.z+Math.cos(camPsi)*13,sk=shake>0?shake*.8:0;
+ cam.position.set(cx+(R()-.5)*sk,9.5+(R()-.5)*sk,cz+(R()-.5)*sk);cam.lookAt(car.x+Math.sin(camPsi)*9,0,car.z-Math.cos(camPsi)*9);ren.render(scene,cam);
+ $('sc').textContent=score();$('ds').textContent=Math.floor(pi*STEP)+' M';$('cn').textContent='🪙 '+coinsN;$('lv').textContent='❤️'.repeat(Math.max(0,lives))+'🖤'.repeat(Math.max(0,3-lives))}
+function loop(n){var dt=Math.min(.05,(n-last)/1000||0);last=n;if(car){step(dt);render(dt)}requestAnimationFrame(loop)}
+function side(e,v){if(e.clientX<innerWidth/2){hold.l=v}else hold.r=v}
+var ptr={};addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;ptr[e.pointerId]=e.clientX<innerWidth/2?'l':'r';hold[ptr[e.pointerId]]=1});
+function up(e){var s=ptr[e.pointerId];if(s){hold[s]=0;delete ptr[e.pointerId]}}addEventListener('pointerup',up);addEventListener('pointercancel',up);
+addEventListener('keydown',function(e){keys[e.code]=1;if(e.code.indexOf('Arrow')===0||e.code==='Space')e.preventDefault()});addEventListener('keyup',function(e){keys[e.code]=0});
+$('go').onclick=start;$('ag').onclick=start;$('bs').textContent=best?'Rekodi yako: '+best:'';reset();requestAnimationFrame(loop);
+window.__tz={step:function(d){step(d)},steer:function(l,r){hold.l=l;hold.r=r},st:function(){return{st:st,pi:pi,lives:lives,coins:coinsN,score:score(),lat:(function(){var p=P[pi];return(car.x-p.x)*Math.cos(p.a)+(car.z-p.z)*Math.sin(p.a)})(),psi:car.psi,want:P[Math.min(P.length-1,pi+5)].a}},start:start}
+})();
+</script>
+</body>
+</html>

@@ -72,3 +72,6 @@ npm install
 npm test
 ```
 Vipimo vinacheza michezo yote kwa kufuata msaada, vinajaribu wachezaji watatu kwenye Daladala Mbio (mzuri, dhaifu, asiyecheza), mhariri wa ngazi, menyu, na kukagua msimbo unaendana na TV za zamani. Vyote vikipita, utaona `zimepita`.
+
+## Mchezo wa 3D: Teleza Zanzibar 🏎️
+Umejumuishwa kama ukurasa tofauti: `https://JINA-LAKO.onrender.com/teleza-zanzibar.html` (unatumia `three.min.js` iliyo kwenye folda ile ile, kwa hiyo unachezeka bila mtandao baada ya kufunguliwa mara moja). Shikilia kushoto au kulia wa skrini kuteleza.
